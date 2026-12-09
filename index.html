@@ -610,7 +610,7 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
   const setup=(cv,box,fov)=>{
     const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
     r.setPixelRatio(Math.min(devicePixelRatio,2));
-    r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+    r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.85;
     const s={r,scene:new T.Scene(),cam:new T.PerspectiveCamera(fov,1,.1,100),visible:true};
     const fit=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h,false);s.cam.aspect=w/h;s.cam.updateProjectionMatrix();s.onfit&&s.onfit(w/h)};
     const ro=new ResizeObserver(fit);ro.observe(box);
@@ -649,11 +649,11 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
     const box=document.getElementById('scene'),cv=document.getElementById('kit3d');
     const s=setup(cv,box,30),{scene,cam,r}=s;
     s.onfit=a=>{const d=a<.9?11.5:9;cam.position.set(0,2.1,d);cam.lookAt(0,1.35,0)};s.onfit(cam.aspect);
-    scene.add(new T.HemisphereLight(0xdfe5ff,0x0e1a4f,1));
-    const key=new T.DirectionalLight(0xffffff,2.4);key.position.set(-4,6,5);scene.add(key);
-    const rim=new T.DirectionalLight(0x7f93ff,3);rim.position.set(5,3,-4);scene.add(rim);
+    scene.add(new T.HemisphereLight(0xdfe5ff,0x0e1a4f,.45));
+    const key=new T.DirectionalLight(0xffffff,1.5);key.position.set(-4,6,5);scene.add(key);
+    const rim=new T.DirectionalLight(0x7f93ff,2);rim.position.set(5,3,-4);scene.add(rim);
     const M={
-      blue:new T.MeshPhysicalMaterial({color:0x2a44f0,roughness:.25,clearcoat:1,clearcoatRoughness:.1}),
+      blue:new T.MeshPhysicalMaterial({color:0x1f3be6,roughness:.3,clearcoat:1,clearcoatRoughness:.1}),
       dark:new T.MeshPhysicalMaterial({color:0x151c3d,roughness:.35,clearcoat:.6}),
       white:new T.MeshPhysicalMaterial({color:0xf2f3fa,roughness:.3,clearcoat:.8}),
       glass:new T.MeshPhysicalMaterial({color:0xdfe5ff,roughness:.05,transparent:true,opacity:.4,clearcoat:1}),
@@ -714,12 +714,12 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
   const head=()=>{
     const box=document.getElementById('stage'),cv=document.getElementById('head3d');
     const s=setup(cv,box,30),{scene,cam,r}=s;
-    cam.position.set(0,.1,7.4);cam.lookAt(0,-.05,0);
-    scene.add(new T.HemisphereLight(0xffffff,0xc98f78,1));
-    const key=new T.DirectionalLight(0xfff1e6,2.2);key.position.set(-3,4,5);scene.add(key);
-    const rim=new T.DirectionalLight(0x8fa0ff,1.6);rim.position.set(4,2,-3);scene.add(rim);
+    cam.position.set(0,.2,8);cam.lookAt(0,-.15,0);
+    scene.add(new T.HemisphereLight(0xffffff,0xc98f78,.4));
+    const key=new T.DirectionalLight(0xfff1e6,1.5);key.position.set(-3,4,5);scene.add(key);
+    const rim=new T.DirectionalLight(0x8fa0ff,1.1);rim.position.set(4,2,-3);scene.add(rim);
     const hg=new T.Group();scene.add(hg);
-    const skin=new T.MeshStandardMaterial({color:0xe3ad92,roughness:.55}),hair=new T.MeshStandardMaterial({color:0x2e211c,roughness:.85}),line=new T.MeshStandardMaterial({color:0x5a3a30,roughness:.6}),shirt=new T.MeshStandardMaterial({color:0x0e1a4f,roughness:.8});
+    const skin=new T.MeshStandardMaterial({color:0xc98466,roughness:.55}),hair=new T.MeshStandardMaterial({color:0x1c120e,roughness:.85}),line=new T.MeshStandardMaterial({color:0x5a3a30,roughness:.6}),shirt=new T.MeshStandardMaterial({color:0x0e1a4f,roughness:.8});
     const sph=new T.SphereGeometry(1,64,48),parts=[];
     const add=(geo,mat,p,sc,rot)=>{const m=new T.Mesh(geo,mat);m.position.set(...p);if(sc)m.scale.set(...sc);if(rot)m.rotation.set(...rot);hg.add(m);parts.push(m);return m};
     add(sph,skin,[0,.1,0],[.88,1.08,.98]);
@@ -745,8 +745,8 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
       const h=ray.intersectObjects(parts,false)[0];
       const n=h&&h.face?h.face.normal.clone().transformDirection(h.object.matrixWorld):dir;
       const pos=h?h.point.clone().add(n.clone().multiplyScalar(.02)):dir.clone();
-      const core=new T.Mesh(new T.SphereGeometry(.06,24,16),new T.MeshBasicMaterial({color:0x2f4bff}));
-      const ring=new T.Mesh(new T.RingGeometry(.09,.125,40),new T.MeshBasicMaterial({color:0x2f4bff,transparent:true,opacity:.6,side:T.DoubleSide,depthWrite:false}));
+      const core=new T.Mesh(new T.SphereGeometry(.045,24,16),new T.MeshBasicMaterial({color:0x2f4bff}));
+      const ring=new T.Mesh(new T.RingGeometry(.065,.085,40),new T.MeshBasicMaterial({color:0x2f4bff,transparent:true,opacity:.6,side:T.DoubleSide,depthWrite:false}));
       ring.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),n);
       const hit=new T.Mesh(new T.SphereGeometry(.18,12,8),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
       [core,ring,hit].forEach(m=>{m.position.copy(pos);hg.add(m)});
