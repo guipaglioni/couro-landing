@@ -526,7 +526,7 @@ dialog.wide{width:min(1000px,calc(100% - 24px))}
     $('ainfo').innerHTML=`<h3>${a.n}</h3><p>${a.d}</p><p><b style="color:var(--ink)">${names.length?'Marcadas: ':'Nenhuma área marcada.'}</b>${names.join(', ')}</p>`;
     C.onAreas&&C.onAreas(sel,focus);
   };
-  C.toggleArea=i=>{if(sel.has(i))sel.delete(i);else sel.add(i);focus=i;renderAreas()};
+  C.toggleArea=i=>{if(sel.has(i))sel.delete(i);else sel.add(i);focus=i;renderAreas();C.onSel&&C.onSel()};
   renderAreas();
   $('areas').addEventListener('click',e=>{const b=e.target.closest('[data-area]');if(b)C.toggleArea(+b.dataset.area)});
 
@@ -545,6 +545,7 @@ dialog.wide{width:min(1000px,calc(100% - 24px))}
   const stageEl=$('stage'),stageHome=stageEl.parentNode,stageNext=stageEl.nextSibling;
   const stageBack=()=>{if(stageEl.parentNode!==stageHome)stageHome.insertBefore(stageEl,stageNext)};
   dlg.addEventListener('close',stageBack);
+  C.onSel=()=>{if(dlg.open&&step<Q.length&&Q[step].multi)render()};
   const render=()=>{
     const multi=step<Q.length&&Q[step].multi;
     dlg.classList.toggle('wide',!!multi);
@@ -574,7 +575,7 @@ dialog.wide{width:min(1000px,calc(100% - 24px))}
     if(t.dataset.prod){pi=+t.dataset.prod;renderProd();return}
     if(t.hasAttribute('data-quiz')){open();return}
     if(!dlg.contains(t))return;
-    if(t.hasAttribute('data-m')){C.toggleArea(+t.dataset.m);render()}
+    if(t.hasAttribute('data-m')){C.toggleArea(+t.dataset.m)}
     else if(t.hasAttribute('data-next')){if(sel.size){ans.onde=[...sel];step++;render()}}
     else if(t.hasAttribute('data-a')){ans[Q[step].k]=+t.dataset.a;step++;render()}
     else if(t.hasAttribute('data-back')){step--;render()}
