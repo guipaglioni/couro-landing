@@ -625,7 +625,7 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
   const label=(r,h,y,th,o)=>{const m=new T.Mesh(new T.CylinderGeometry(r,r,h,72,1,true,-th/2,th),new T.MeshPhysicalMaterial({map:labelTex(r*th,h,o),roughness:.5,clearcoat:.3}));m.position.y=y;return m};
   let M=null;
   const mats=()=>M||(M={
-    blue:new T.MeshPhysicalMaterial({color:0x1d36d9,roughness:.32,clearcoat:1,clearcoatRoughness:.08}),
+    blue:new T.MeshPhysicalMaterial({color:0x1630c8,roughness:.34,clearcoat:1,clearcoatRoughness:.08}),
     dark:new T.MeshPhysicalMaterial({color:0x141a36,roughness:.4,clearcoat:.5}),
     white:new T.MeshPhysicalMaterial({color:0xf2f3f8,roughness:.35,clearcoat:.7}),
     glass:new T.MeshPhysicalMaterial({color:0xdfe5ff,roughness:.04,transparent:true,opacity:.38,clearcoat:1}),
@@ -693,7 +693,7 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
   const viewer=()=>{
     const box=document.getElementById('viewer'),cv=document.getElementById('prod3d');
     const s=setup(cv,box,28,.9),{scene,cam,r}=s;
-    s.onfit=a=>{cam.position.set(0,1.9,a<.9?9.5:7.6);cam.lookAt(0,1.3,0)};s.onfit(cam.aspect);
+    s.onfit=a=>{cam.position.set(0,2.2,a<.9?11.5:9.6);cam.lookAt(0,1.4,0)};s.onfit(cam.aspect);
     studio(scene,1.05);
     const g=new T.Group();scene.add(g);g.add(shadow(3,3,.45));
     let cur=null,enter=1;
