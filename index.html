@@ -4,196 +4,249 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Couro – dermatite seborreica</title>
-<meta name="claude:search" content="Landing page de venda de um tratamento para dermatite seborreica e caspa no couro cabeludo. Tem avaliação online em poucas perguntas, explicação dos sintomas, passos de como funciona, kit de produtos, planos de assinatura, garantia e perguntas frequentes. Visual limpo em branco, azul cobalto e tom de pele, no estilo de marcas de saúde por assinatura.">
+<meta name="claude:search" content="Landing page de venda de um tratamento por assinatura para dermatite seborreica e caspa. Tem avaliação online, seletor de casos, fórmula apresentada como rótulo com ativos e concentrações, comparativo, planos, garantia e perguntas frequentes. Visual clínico em azul-tinta, cobalto, branco e tom de pele, no estilo de marcas de saúde por assinatura.">
+<meta name="description" content="Tratamento por assinatura para dermatite seborreica e caspa. Faça a avaliação grátis e receba seu kit em casa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE  calmo, clínico e direto, como uma marca de saúde por assinatura
-   IDEA   a bula e a embalagem do kit: frascos, fórmula e modo de usar
-   PICTURE o kit ilustrado (shampoo, loção conta-gotas) sobre um campo cor de pele
-   COLOUR branco, cobalto #2340d9 dominante, pele #ffd9cb de apoio, tinta #0d1330
-   TYPE   Schibsted Grotesk 800 + Inter
-   LAYOUT hero com texto e kit lado a lado no notebook; no celular texto, kit, botão */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f24);--ink:light-dark(#0d1330,#eef0fb);--soft:light-dark(#4a5170,#aab0cc);--co:light-dark(#2340d9,#5b74ff);--co2:light-dark(#1a2fa8,#8798ff);--skin:light-dark(#ffd9cb,#3a2630);--skin2:light-dark(#fff1ea,#1a1530);--line:light-dark(#e3e5ef,#262c4a);--card:light-dark(#f6f7fc,#121733)}
+/* VOICE  clínico, seguro e direto, como uma marca de saúde séria
+   IDEA   o rótulo farmacêutico: fórmula exposta, concentrações, modo de usar
+   PICTURE o kit em cena sobre o campo azul-tinta, sombra e luz lateral
+   COLOUR azul-tinta #0E1A4F, cobalto #2F4BFF para ação, pele #F3D8CB, branco, papel #F4F5F8
+   TYPE   Inter Tight 800 nos títulos + Inter no texto
+   LAYOUT hero em campo azul de ponta a ponta, texto à esquerda e kit à direita; no celular empilha */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0f2a);--paper:light-dark(#f4f5f8,#10173a);--ink:light-dark(#0e1a4f,#eef1ff);--soft:light-dark(#525b7a,#a9b0cf);
+--deep:#0e1a4f;--deep2:#16246a;--co:light-dark(#2f4bff,#6f84ff);--co-h:light-dark(#1e36d6,#8d9eff);
+--skin:light-dark(#f3d8cb,#3b2733);--skin2:light-dark(#fbefe9,#1c1630);--line:light-dark(#e2e5ee,#262e57);--ok:light-dark(#1f9d6b,#4fd39b)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Schibsted Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}
-h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
-h3{font-size:20px;font-weight:700}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,68px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.015em}
 p{margin:0}
 a{color:inherit}
+img,svg{max-width:100%}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(48px,6vw,96px);padding-inline:max(5vw,16px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--co);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
-.btn:hover{background:var(--co2)}
-.btn:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--co);outline-offset:3px}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.ghost:hover{border-color:var(--co)}
-.btn.light{background:#fff;color:#1a2fa8}
-.lead{font-size:18px;color:var(--soft);max-width:34em}
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:28px;min-height:64px;padding-inline:max(5vw,16px)}
-.logo{font:800 24px "Schibsted Grotesk",sans-serif;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo i{width:22px;height:22px;border-radius:50% 50% 50% 6px;background:var(--co);display:block}
-.links{display:flex;gap:24px;margin-left:auto;font-weight:500;font-size:15px}
+.band{padding:clamp(64px,8vw,120px) max(5vw,16px)}
+.lead{font-size:18px;color:var(--soft);max-width:36em}
+.head{display:grid;gap:16px;max-width:680px;margin-bottom:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:12px;border:0;background:var(--co);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--co-h)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.line:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.btn.white{background:#fff;color:var(--deep)}
+.btn.white:hover{background:#e8ebff}
+:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+/* promo + nav */
+.promo{background:var(--deep);color:#d9deff;font-size:14px;text-align:center;padding:9px 16px}
+.promo b{color:#fff;font-weight:600}
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:36px;min-height:68px;padding-inline:max(5vw,16px)}
+.logo{font:800 25px "Inter Tight",sans-serif;letter-spacing:-.04em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo svg{width:24px;height:24px}
+.links{display:flex;gap:28px;font-size:15px;font-weight:500}
 .links a{text-decoration:none;color:var(--soft)}
 .links a:hover{color:var(--ink)}
-nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+nav .btn{margin-left:auto;min-height:44px;padding:0 20px;font-size:15px}
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero .txt{display:grid;gap:22px}
-.checks{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:10px}
-.checks li{display:flex;gap:10px;align-items:center;font-weight:500}
-.checks svg{flex:none}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.note{font-size:14px;color:var(--soft)}
-.art{background:var(--skin);border-radius:32px;aspect-ratio:1/1;position:relative;overflow:hidden}
-.art svg{position:absolute;inset:0;width:100%;height:100%}
-.tag{position:absolute;left:20px;bottom:20px;background:var(--bg);border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.35;box-shadow:0 6px 20px rgb(0 0 0/.08)}
-.tag b{display:block;font-size:15px}
-/* facts strip */
-.strip{background:var(--co);color:#fff}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.facts b{font:800 clamp(34px,4vw,48px) "Schibsted Grotesk",sans-serif;display:block;letter-spacing:-.02em}
-.facts p{color:#dfe4ff;max-width:22em}
-.src{margin-top:20px;font-size:13px;color:#c5cdff}
-/* symptoms */
-.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
-.split .txt{display:grid;gap:18px}
-.sym{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.sym div{background:var(--card);border-radius:20px;padding:22px;display:grid;gap:8px;align-content:start}
-.sym svg{width:40px;height:40px}
-.sym p{color:var(--soft);font-size:15px}
-/* steps */
-.alt{background:var(--skin2)}
-.head{display:grid;gap:14px;max-width:720px;margin-bottom:40px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.step{background:var(--bg);border-radius:24px;padding:28px;display:grid;gap:12px;align-content:start;border:1px solid var(--line)}
-.step .n{width:44px;height:44px;border-radius:50%;background:var(--co);color:#fff;display:grid;place-items:center;font:800 18px "Schibsted Grotesk",sans-serif}
+.hero{background:var(--deep);color:#fff;padding:0 max(5vw,16px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;min-height:min(78svh,700px)}
+.hero .txt{display:grid;gap:26px;padding-block:clamp(56px,7vw,104px);align-self:center}
+.hero .lead{color:#c3cbf2}
+.rating{display:flex;align-items:center;gap:10px;font-size:14px;color:#c3cbf2}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero small{font-size:14px;color:#98a3d8}
+.scene{position:relative;align-self:stretch;min-height:420px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+/* trust */
+.trust{border-bottom:1px solid var(--line);padding:22px max(5vw,16px)}
+.trust ul{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.trust li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;line-height:1.3}
+.trust svg{flex:none;width:28px;height:28px;color:var(--co)}
+/* casos */
+.casos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
+.casos .txt{display:grid;gap:18px;position:sticky;top:110px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.case{background:var(--paper);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.case .vis{background:var(--skin);min-height:300px;position:relative}
+.case .vis svg{position:absolute;inset:0;width:100%;height:100%}
+.case .info{padding:28px;display:grid;gap:14px;align-content:start}
+.case dl{margin:0;display:grid;gap:10px;font-size:15px}
+.case dt{font-weight:600}
+.case dd{margin:0;color:var(--soft)}
+.meter{display:flex;gap:4px;margin-top:2px}
+.meter i{height:6px;flex:1;border-radius:3px;background:var(--line)}
+.meter i.on{background:var(--co)}
+/* passos */
+.paper{background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:s}
+.step{display:grid;gap:14px;align-content:start}
+.step .ui{background:var(--bg);border-radius:16px;height:220px;position:relative;overflow:hidden;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line)}
+.step .ui svg{position:absolute;inset:0;width:100%;height:100%}
+.step h3{display:flex;gap:12px;align-items:baseline}
+.step h3 span{font-size:15px;color:var(--co);font-weight:700}
 .step p{color:var(--soft)}
-/* products */
-.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.prod{border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.prod .pic{background:var(--skin);height:200px;display:grid;place-items:center}
-.prod .pic svg{height:170px;width:auto}
-.prod .body{padding:24px;display:grid;gap:10px;align-content:start}
-.prod .act{font-size:14px;color:var(--co);font-weight:600}
-.prod p{color:var(--soft);font-size:15px}
-.prod .use{font-size:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
-.timeline{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--co)}
-.timeline div{padding:20px 20px 0 0;position:relative}
-.timeline div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--co)}
-.timeline b{font:700 18px "Schibsted Grotesk",sans-serif;display:block;margin-bottom:4px}
-.timeline p{color:var(--soft);font-size:15px}
-.fine{font-size:13px;color:var(--soft);margin-top:20px}
-/* plans */
+/* fórmula */
+.formula{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:stretch}
+.shelf{background:var(--skin);border-radius:24px;position:relative;min-height:440px;overflow:hidden}
+.shelf svg{position:absolute;inset:0;width:100%;height:100%}
+.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:24px}
+.ptab{min-height:48px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1.25 Inter,sans-serif;cursor:pointer;text-align:left}
+.ptab[aria-selected=true]{border-color:var(--co);box-shadow:inset 0 0 0 1px var(--co);color:var(--co)}
+.label{border:2px solid var(--ink);border-radius:14px;padding:24px 26px}
+.label h3{font-size:26px}
+.label .sub{color:var(--soft);margin:6px 0 18px}
+.label table{width:100%;border-collapse:collapse;font-size:15px}
+.label th{text-align:left;font-weight:600;font-size:13px;color:var(--soft);padding:0 0 8px;border-bottom:2px solid var(--ink)}
+.label td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.label td:nth-child(2){text-align:right;font-weight:700;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+.label td small{display:block;color:var(--soft);font-size:14px}
+.label .use{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px}
+.label .use b{font-weight:600}
+.fine{font-size:13px;color:var(--soft);margin-top:18px}
+/* timeline */
+.tl{margin-top:72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.tl div{padding:22px 24px 0 0;border-top:3px solid var(--line);position:relative}
+.tl div:first-child{border-color:var(--co)}
+.tl div:nth-child(2){border-image:linear-gradient(90deg,var(--co),var(--line)) 1}
+.tl b{display:block;font:700 15px Inter,sans-serif;color:var(--co);margin-bottom:6px}
+.tl h3{margin-bottom:6px}
+.tl p{color:var(--soft);font-size:15px}
+/* comparativo */
+.cmp{overflow-x:auto}
+.cmp table{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;font-size:15px}
+.cmp th,.cmp td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.cmp th:first-child,.cmp td:first-child{text-align:left;font-weight:500}
+.cmp thead th{font:700 16px "Inter Tight",sans-serif;vertical-align:bottom}
+.cmp .us{background:var(--deep);color:#fff}
+.cmp thead .us{border-radius:14px 14px 0 0}
+.cmp tbody tr:last-child .us{border-radius:0 0 14px 14px}
+.cmp td.us{border-bottom-color:#26357f}
+.y,.n{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle}
+.y{background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.n{background:var(--line) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M7.5 11h7' stroke='%23858cab' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.cmp .us .y{background-color:#4fd39b}
+/* planos */
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
-.plan{border:1.5px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:14px;align-content:start;background:var(--bg);position:relative}
-.plan.best{border-color:var(--co);box-shadow:0 0 0 1.5px var(--co)}
-.plan .badge{position:absolute;top:-13px;left:24px;background:var(--co);color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
-.price{font:800 44px "Schibsted Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap}
-.price small{font:500 16px Inter,sans-serif;color:var(--soft)}
-.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
-.plan li{display:flex;gap:8px}
-.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--co) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
-.plan .total{font-size:14px;color:var(--soft)}
-.plan .btn{margin-top:auto}
-/* guarantee */
-.guar{background:var(--skin);border-radius:32px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center}
-.guar svg{width:clamp(90px,12vw,140px);height:auto}
-.guar .txt{display:grid;gap:12px}
+.plan{border:1.5px solid var(--line);border-radius:20px;padding:30px;display:grid;gap:16px;grid-template-rows:auto auto auto 1fr auto;background:var(--bg)}
+.plan.best{background:var(--deep);color:#fff;border-color:var(--deep)}
+.plan .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--co);color:#fff;white-space:nowrap}
+.price{font:800 48px "Inter Tight",sans-serif;letter-spacing:-.03em;white-space:nowrap;line-height:1}
+.price small{font:500 16px Inter,sans-serif;opacity:.7;letter-spacing:0}
+.plan .total{font-size:14px;opacity:.75}
+.plan ul{list-style:none;padding:16px 0 0;margin:0;display:grid;gap:10px;font-size:15px;align-content:start;border-top:1px solid var(--line)}
+.plan.best ul{border-color:#2a3a86}
+.plan li{display:flex;gap:10px}
+.plan li svg{flex:none;margin-top:3px}
+/* garantia */
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center;background:var(--skin);border-radius:24px;padding:clamp(28px,4vw,56px)}
+.seal{width:clamp(96px,11vw,132px);height:auto}
+.guar .txt{display:grid;gap:10px}
+.guar .lead{color:light-dark(#5b4a52,#d6c3cb)}
 /* faq */
-.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,80px)}
 details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:600;font-size:17px;position:relative}
+summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-weight:600;font-size:17px;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:26px;color:var(--co);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 0 20px;color:var(--soft);max-width:60ch}
-/* final */
-.final{background:var(--co);color:#fff;text-align:left}
-.final .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
-.final p{color:#dfe4ff;margin-top:10px;font-size:18px}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
-footer .cols{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px}
-footer h4{margin:0 0 10px;color:var(--ink);font-size:15px}
-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+summary::after{content:"";position:absolute;right:6px;top:30px;width:12px;height:12px;border-right:2px solid var(--co);border-bottom:2px solid var(--co);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);top:34px}
+details p{padding:0 0 22px;color:var(--soft);max-width:62ch}
+/* final + footer */
+.final{background:var(--deep);color:#fff}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.final p{color:#c3cbf2;margin-top:12px;font-size:18px}
+footer{background:var(--paper);font-size:14px;color:var(--soft);padding:64px max(5vw,16px) 40px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{margin:0 0 12px;color:var(--ink);font-size:15px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer a{text-decoration:none}
-.legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;display:grid;gap:6px}
+footer a:hover{color:var(--ink)}
+.legal{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;display:grid;gap:8px;max-width:90ch}
 /* quiz */
-dialog{border:0;border-radius:28px;padding:0;width:min(560px,calc(100% - 32px));background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgb(0 0 0/.3)}
-dialog::backdrop{background:rgb(10 14 40/.55)}
-.qz{padding:28px;display:grid;gap:20px}
-.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+dialog{border:0;border-radius:24px;padding:0;width:min(580px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 40px 100px rgb(5 10 40/.35)}
+dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
+.qz{padding:clamp(22px,4vw,32px);display:grid;gap:22px}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--co);transition:width .3s}
-.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.x{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.qz h3{font-size:clamp(24px,3vw,28px)}
 .opts{display:grid;gap:10px}
-.opt{min-height:56px;text-align:left;padding:14px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 16px Inter,sans-serif;cursor:pointer}
-.opt:hover{border-color:var(--co)}
-.qnav{display:flex;justify-content:space-between;gap:12px}
-.res{background:var(--skin2);border-radius:20px;padding:20px;display:grid;gap:8px}
-.warn{background:light-dark(#fff4d6,#3a3010);border-radius:16px;padding:14px 16px;font-size:15px}
-@media (max-width:900px){.links{display:none}nav .btn{margin-left:auto}.prods,.plans,.steps{grid-template-columns:minmax(0,1fr)}.plans{max-width:520px}.split,.faq{grid-template-columns:minmax(0,1fr)}footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.art{aspect-ratio:4/3;max-height:420px}.facts{grid-template-columns:minmax(0,1fr);gap:20px}.timeline{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--co);margin-left:7px}.timeline div{padding:0 0 22px 22px}.timeline div::before{top:4px;left:-8px}.guar{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:480px){.sym{grid-template-columns:minmax(0,1fr)}footer .cols{grid-template-columns:minmax(0,1fr)}.cta-row .btn{width:100%}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i,.btn{transition:none}.drip{animation:none!important}}
-.drip{animation:drip 3.2s ease-in-out infinite}
-@keyframes drip{0%,55%{transform:translateY(0);opacity:0}65%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+.opt{min-height:56px;text-align:left;padding:14px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px Inter,sans-serif;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.opt:hover{border-color:var(--co);background:var(--paper)}
+.opt::after{content:"";width:8px;height:8px;border-right:2px solid var(--soft);border-top:2px solid var(--soft);transform:rotate(45deg);flex:none}
+.res{background:var(--paper);border-radius:14px;padding:20px;display:grid;gap:10px;font-size:15px}
+.warn{background:light-dark(#fff4d6,#3a3010);border-radius:12px;padding:14px 16px;font-size:15px}
+.qnav{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:980px){.links{display:none}.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}.casos,.formula,.faq{grid-template-columns:minmax(0,1fr)}.casos .txt{position:static}.plans{grid-template-columns:minmax(0,1fr);max-width:540px}footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.guar{grid-template-columns:auto minmax(0,1fr)}.guar .btn{grid-column:1/-1;justify-self:start}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.hero .txt{padding-bottom:8px}.scene{min-height:320px}.steps,.tl{grid-template-columns:minmax(0,1fr)}.tl{gap:28px}.case{grid-template-columns:minmax(0,1fr)}.case .vis{min-height:200px}.final .wrap{grid-template-columns:minmax(0,1fr)}.shelf{min-height:320px}}
+@media (max-width:520px){.trust ul{grid-template-columns:minmax(0,1fr)}.cta .btn{width:100%}.guar{grid-template-columns:minmax(0,1fr)}footer .cols{grid-template-columns:minmax(0,1fr)}.ptab{font-size:13px;padding:8px}.label{padding:20px 18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.rise{animation:none!important}}
+.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.rise.d2{animation-delay:.12s}.rise.d3{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#2340d9"/><stop offset=".55" stop-color="#3552f0"/><stop offset="1" stop-color="#1a2fa8"/></linearGradient>
-    <linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f3f4fa"/><stop offset="1" stop-color="#d9dcea"/></linearGradient>
-    <linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#c9d2ff"/><stop offset=".5" stop-color="#e9edff"/><stop offset="1" stop-color="#aeb9f5"/></linearGradient>
+    <linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#3550ff"/><stop offset=".45" stop-color="#2a44f0"/><stop offset="1" stop-color="#14248f"/></linearGradient>
+    <linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1f2f8"/><stop offset="1" stop-color="#c9cee2"/></linearGradient>
+    <linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#d4dbff"/><stop offset=".45" stop-color="#f2f4ff"/><stop offset="1" stop-color="#a7b3f2"/></linearGradient>
+    <linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="#1b2447"/><stop offset=".4" stop-color="#2c365e"/><stop offset="1" stop-color="#0b1130"/></linearGradient>
     <symbol id="bottle" viewBox="0 0 120 260">
-      <rect x="38" y="0" width="44" height="34" rx="6" fill="#0d1330"/>
-      <rect x="38" y="0" width="10" height="34" rx="4" fill="#fff" opacity=".12"/>
-      <path d="M30 40q0-8 8-8h44q8 0 8 8v4q22 6 22 30v166q0 18-18 18H26q-18 0-18-18V74q0-24 22-30z" fill="url(#gb)"/>
-      <path d="M18 80q0-20 16-26v192q-16-2-16-16z" fill="#fff" opacity=".18"/>
-      <rect x="24" y="120" width="72" height="86" rx="8" fill="#fff"/>
-      <text x="60" y="152" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="19" fill="#0d1330">couro</text>
-      <rect x="36" y="164" width="48" height="4" rx="2" fill="#2340d9"/>
-      <rect x="36" y="176" width="36" height="4" rx="2" fill="#c9cde0"/>
-      <rect x="36" y="186" width="42" height="4" rx="2" fill="#c9cde0"/>
+      <rect x="36" y="0" width="48" height="36" rx="5" fill="url(#gc)"/>
+      <path d="M30 42q0-8 8-8h44q8 0 8 8v4q22 6 22 30v164q0 18-18 18H26q-18 0-18-18V76q0-24 22-30z" fill="url(#gb)"/>
+      <path d="M20 84q0-22 14-28v190q-14-3-14-16z" fill="#fff" opacity=".2"/>
+      <rect x="22" y="112" width="76" height="104" rx="4" fill="#fff"/>
+      <text x="60" y="140" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="20" letter-spacing="-1" fill="#0e1a4f">couro</text>
+      <text x="60" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="7.5" fill="#0e1a4f">SHAMPOO DE TRATAMENTO</text>
+      <rect x="32" y="170" width="56" height="1" fill="#0e1a4f"/>
+      <text x="60" y="186" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="10" fill="#2f4bff">cetoconazol 2%</text>
+      <text x="60" y="204" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#525b7a">200 ml</text>
     </symbol>
     <symbol id="dropper" viewBox="0 0 90 220">
-      <rect x="35" y="0" width="20" height="40" rx="10" fill="#0d1330"/>
-      <rect x="28" y="38" width="34" height="26" rx="4" fill="#0d1330"/>
-      <rect x="10" y="66" width="70" height="152" rx="16" fill="url(#gg)"/>
-      <rect x="10" y="130" width="70" height="88" rx="16" fill="#8fa0ff" opacity=".55"/>
-      <rect x="18" y="74" width="10" height="132" rx="5" fill="#fff" opacity=".55"/>
-      <rect x="20" y="104" width="50" height="58" rx="6" fill="#fff"/>
-      <text x="45" y="128" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="12" fill="#0d1330">couro</text>
-      <rect x="30" y="138" width="30" height="3" rx="1.5" fill="#2340d9"/>
-      <rect x="30" y="146" width="22" height="3" rx="1.5" fill="#c9cde0"/>
+      <rect x="35" y="0" width="20" height="40" rx="10" fill="url(#gc)"/>
+      <rect x="27" y="36" width="36" height="28" rx="4" fill="url(#gc)"/>
+      <rect x="9" y="66" width="72" height="152" rx="14" fill="url(#gg)"/>
+      <rect x="9" y="138" width="72" height="80" rx="14" fill="#7f93ff" opacity=".5"/>
+      <rect x="16" y="74" width="9" height="134" rx="4.5" fill="#fff" opacity=".6"/>
+      <rect x="20" y="98" width="52" height="66" rx="3" fill="#fff"/>
+      <text x="46" y="120" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="13" letter-spacing="-.6" fill="#0e1a4f">couro</text>
+      <text x="46" y="133" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="5.5" fill="#0e1a4f">LOÇÃO CALMANTE</text>
+      <text x="46" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="7" fill="#2f4bff">salicílico 2%</text>
     </symbol>
     <symbol id="tube" viewBox="0 0 110 260">
-      <path d="M8 20h94l-6 186q-1 14-14 14H28q-13 0-14-14z" fill="url(#gw)"/>
-      <rect x="4" y="6" width="102" height="18" rx="4" fill="#d5d9ea"/>
-      <rect x="34" y="220" width="42" height="38" rx="6" fill="#2340d9"/>
-      <rect x="28" y="70" width="54" height="80" rx="6" fill="#2340d9"/>
-      <text x="55" y="106" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="15" fill="#fff">couro</text>
-      <rect x="38" y="118" width="34" height="3" rx="1.5" fill="#fff" opacity=".7"/>
-      <rect x="38" y="126" width="26" height="3" rx="1.5" fill="#fff" opacity=".5"/>
+      <path d="M8 22h94l-6 184q-1 14-14 14H28q-13 0-14-14z" fill="url(#gw)"/>
+      <rect x="4" y="6" width="102" height="20" rx="3" fill="#d2d6e8"/>
+      <rect x="34" y="218" width="42" height="40" rx="5" fill="url(#gc)"/>
+      <rect x="24" y="70" width="62" height="96" rx="3" fill="#0e1a4f"/>
+      <text x="55" y="100" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="16" letter-spacing="-.8" fill="#fff">couro</text>
+      <text x="55" y="116" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="6" fill="#fff">SHAMPOO DE MANUTENÇÃO</text>
+      <text x="55" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="7.5" fill="#9fb0ff">piritionato de</text>
+      <text x="55" y="151" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="7.5" fill="#9fb0ff">zinco 1%</text>
     </symbol>
+    <symbol id="chk" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M6 10.5l2.6 2.6L14 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
 
+<div class="promo"><b>Frete grátis</b> para todo o Brasil e 30 dias de garantia no primeiro kit</div>
+
 <nav>
   <div class="wrap">
-    <a class="logo" href="#topo"><i></i>couro</a>
+    <a class="logo" href="#topo" aria-label="Couro, início"><svg viewBox="0 0 24 24"><path d="M12 2C7 7 4 10.5 4 14.5a8 8 0 0 0 16 0C20 10.5 17 7 12 2z" fill="var(--co)"/><path d="M8.5 15a3.5 3.5 0 0 0 3.5 3.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>couro</a>
     <div class="links">
       <a href="#como-funciona">Como funciona</a>
-      <a href="#tratamento">Tratamento</a>
+      <a href="#formula">Fórmula</a>
       <a href="#planos">Planos</a>
       <a href="#duvidas">Dúvidas</a>
     </div>
@@ -201,182 +254,235 @@ dialog::backdrop{background:rgb(10 14 40/.55)}
   </div>
 </nav>
 
-<header class="band" id="topo">
-  <div class="wrap hero">
+<header class="hero" id="topo">
+  <div class="wrap">
     <div class="txt">
-      <h1>Coceira e caspa que sempre voltam têm tratamento.</h1>
-      <p class="lead">A dermatite seborreica não some com shampoo comum. Responda 5 perguntas, receba um plano com ativos dermatológicos e controle as crises de casa.</p>
-      <ul class="checks">
-        <li><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="var(--co)"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Ativos com eficácia estudada para dermatite seborreica</li>
-        <li><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="var(--co)"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Entrega discreta em todo o Brasil</li>
-        <li><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="var(--co)"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Assinatura sem fidelidade, cancele quando quiser</li>
-      </ul>
-      <div class="cta-row">
-        <button class="btn" data-quiz>Começar avaliação grátis</button>
-        <a class="btn ghost" href="#planos">Ver planos</a>
+      <h1>Controle a dermatite seborreica de vez.</h1>
+      <p class="lead">Coceira, caspa e vermelhidão que sempre voltam pedem mais que shampoo comum. Responda a uma avaliação de 2 minutos e receba em casa um kit com ativos dermatológicos e a rotina certa para o seu caso.</p>
+      <div class="cta">
+        <button class="btn white" data-quiz>Começar avaliação grátis</button>
+        <a class="btn line" href="#formula">Conhecer a fórmula</a>
       </div>
-      <p class="note">Leva cerca de 2 minutos. Sem cadastro para ver o resultado.</p>
+      <small>Sem cadastro para ver o resultado. Assinatura sem fidelidade.</small>
     </div>
-    <div class="art" role="img" aria-label="Kit Couro: shampoo de tratamento, loção calmante e shampoo de manutenção">
-      <svg viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice">
-        <circle cx="250" cy="230" r="170" fill="#fff" opacity=".45"/>
-        <circle cx="250" cy="230" r="120" fill="#fff" opacity=".4"/>
-        <ellipse cx="250" cy="432" rx="200" ry="18" fill="#0d1330" opacity=".10"/>
-        <use href="#tube" x="62" y="150" width="110" height="280"/>
-        <use href="#bottle" x="180" y="110" width="140" height="322"/>
-        <use href="#dropper" x="330" y="190" width="98" height="240"/>
-        <path class="drip" d="M379 166q-6 9-6 13a6 6 0 0 0 12 0q0-4-6-13z" fill="#5b74ff"/>
+    <div class="scene" role="img" aria-label="Kit Couro: shampoo de manutenção, shampoo de tratamento e loção calmante">
+      <svg viewBox="0 0 560 520" preserveAspectRatio="xMidYMax meet">
+        <defs><radialGradient id="glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#3b56ff" stop-opacity=".55"/><stop offset="1" stop-color="#3b56ff" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="290" cy="300" r="260" fill="url(#glow)"/>
+        <path d="M0 470 Q280 430 560 470 V520 H0z" fill="#16246a"/>
+        <ellipse cx="290" cy="474" rx="230" ry="16" fill="#060b26" opacity=".55"/>
+        <g class="rise d2"><use href="#tube" x="70" y="200" width="118" height="280"/></g>
+        <g class="rise"><use href="#bottle" x="190" y="122" width="150" height="350"/></g>
+        <g class="rise d3"><use href="#dropper" x="350" y="216" width="106" height="258"/></g>
       </svg>
-      <div class="tag"><b>Kit controle</b>3 produtos · 30 dias de tratamento</div>
     </div>
   </div>
 </header>
 
-<section class="band strip">
-  <div class="wrap">
-    <div class="facts">
-      <div><b>~50%</b><p>dos adultos têm caspa em algum momento, a forma mais leve da dermatite seborreica.</p></div>
-      <div><b>1 a 5%</b><p>da população convive com a forma mais intensa, com vermelhidão, coceira e placas.</p></div>
-      <div><b>Crônica</b><p>Não tem cura definitiva, mas tem controle: o segredo é tratar a crise e manter.</p></div>
-    </div>
-    <p class="src">Estimativas da literatura dermatológica; variam conforme o estudo e a população.</p>
-  </div>
+<section class="trust" aria-label="Diferenciais">
+  <ul>
+    <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 3h6M12 3v7L6 22a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 22 22l-6-12V3"/><path d="M8.5 17h11"/></svg>Ativos em concentração dermatológica</li>
+    <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9l10-5 10 5v10l-10 5-10-5z"/><path d="M4 9l10 5 10-5M14 14v10"/></svg>Entrega discreta em 3 a 7 dias úteis</li>
+    <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 14a9 9 0 1 0 3-6.7"/><path d="M5 4v4h4"/></svg>Assinatura sem fidelidade</li>
+    <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3l9 4v6c0 6-4 10.5-9 12-5-1.5-9-6-9-12V7z"/><path d="M10 14l3 3 5-6"/></svg>30 dias de garantia ou seu dinheiro de volta</li>
+  </ul>
 </section>
 
 <section class="band">
-  <div class="wrap split">
+  <div class="wrap casos">
     <div class="txt">
-      <h2>Não é só caspa. É inflamação no couro cabeludo.</h2>
-      <p class="lead">A dermatite seborreica acontece quando o fungo Malassezia, que vive normalmente na pele, se alimenta do excesso de oleosidade e provoca uma reação inflamatória. Estresse, frio, noites mal dormidas e água muito quente costumam piorar as crises.</p>
-      <p class="lead">Por isso, o tratamento certo age em três frentes: controla o fungo, reduz a inflamação e remove a descamação.</p>
-      <div><button class="btn" data-quiz>Descobrir meu tratamento</button></div>
+      <h2>Não é só caspa. É uma inflamação que tem causa.</h2>
+      <p class="lead">O fungo Malassezia vive normalmente na pele. Quando há excesso de oleosidade, ele se multiplica e provoca inflamação, coceira e descamação. Estresse, frio e banho muito quente costumam piorar as crises.</p>
+      <p class="lead">O tratamento certo depende da intensidade. Veja qual se parece mais com você.</p>
     </div>
-    <div class="sym">
-      <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="var(--skin)"/><path d="M12 14l4 4-4 4M20 14l4 4-4 4M28 14l-2 4 2 4" fill="none" stroke="var(--co)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Coceira</h3><p>Vontade constante de coçar, que piora no fim do dia ou com suor.</p></div>
-      <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="var(--skin)"/><g fill="var(--co)"><rect x="11" y="12" width="6" height="4" rx="1.5" transform="rotate(-15 14 14)"/><rect x="22" y="15" width="7" height="4" rx="1.5" transform="rotate(20 25 17)"/><rect x="14" y="23" width="5" height="4" rx="1.5"/><rect x="24" y="25" width="6" height="3" rx="1.5" transform="rotate(-10 27 26)"/></g></svg><h3>Descamação</h3><p>Flocos brancos ou amarelados no cabelo, nos ombros e na roupa escura.</p></div>
-      <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="var(--skin)"/><circle cx="20" cy="20" r="9" fill="#e5533d" opacity=".75"/><circle cx="20" cy="20" r="4" fill="#e5533d"/></svg><h3>Vermelhidão</h3><p>Placas avermelhadas no couro, atrás das orelhas, sobrancelhas ou barba.</p></div>
-      <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="var(--skin)"/><path d="M20 10q-8 11-8 15a8 8 0 0 0 16 0q0-4-8-15z" fill="var(--co)"/><path d="M16 25a4 4 0 0 0 4 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><h3>Oleosidade</h3><p>Cabelo pesado e oleoso pouco tempo depois de lavar.</p></div>
+    <div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="case" id="case"></div>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="como-funciona">
+<section class="band paper" id="como-funciona">
   <div class="wrap">
     <div class="head">
       <h2>Do primeiro clique ao alívio, sem sair de casa</h2>
-      <p class="lead">Um processo simples, pensado para quem já tentou de tudo na farmácia.</p>
+      <p class="lead">Feito para quem já tentou de tudo na farmácia e quer um tratamento com começo, meio e manutenção.</p>
     </div>
     <div class="steps">
-      <div class="step"><span class="n">1</span><h3>Faça a avaliação</h3><p>Perguntas rápidas sobre seus sintomas, há quanto tempo eles aparecem e o que você já usou.</p></div>
-      <div class="step"><span class="n">2</span><h3>Receba seu plano</h3><p>Indicamos o kit e a rotina de uso para a sua fase: ataque à crise ou manutenção.</p></div>
-      <div class="step"><span class="n">3</span><h3>Trate e mantenha</h3><p>O kit chega em embalagem discreta e é reposto todo mês, até você decidir pausar.</p></div>
+      <div class="step">
+        <div class="ui"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet"><rect x="90" y="20" width="180" height="230" rx="22" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><rect x="108" y="44" width="144" height="5" rx="2.5" fill="var(--line)"/><rect x="108" y="44" width="86" height="5" rx="2.5" fill="var(--co)"/><rect x="108" y="64" width="120" height="10" rx="3" fill="var(--ink)"/><rect x="108" y="80" width="80" height="10" rx="3" fill="var(--ink)"/><g fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"><rect x="108" y="104" width="144" height="30" rx="7"/><rect x="108" y="142" width="144" height="30" rx="7" stroke="var(--co)" stroke-width="2"/><rect x="108" y="180" width="144" height="30" rx="7"/></g><rect x="120" y="116" width="70" height="6" rx="3" fill="var(--soft)" opacity=".5"/><rect x="120" y="154" width="90" height="6" rx="3" fill="var(--co)"/><rect x="120" y="192" width="60" height="6" rx="3" fill="var(--soft)" opacity=".5"/></svg></div>
+        <h3><span>1</span>Faça a avaliação</h3><p>Cinco perguntas sobre seus sintomas, há quanto tempo eles aparecem e o que você já usou.</p>
+      </div>
+      <div class="step">
+        <div class="ui"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet"><rect x="60" y="34" width="240" height="152" rx="14" fill="var(--deep)"/><rect x="80" y="56" width="70" height="8" rx="3" fill="#9fb0ff"/><rect x="80" y="74" width="150" height="14" rx="4" fill="#fff"/><g fill="#fff" opacity=".85"><circle cx="86" cy="112" r="6" fill="#4fd39b"/><rect x="100" y="108" width="130" height="7" rx="3"/><circle cx="86" cy="134" r="6" fill="#4fd39b"/><rect x="100" y="130" width="110" height="7" rx="3"/><circle cx="86" cy="156" r="6" fill="#4fd39b"/><rect x="100" y="152" width="120" height="7" rx="3"/></g><rect x="246" y="146" width="38" height="24" rx="6" fill="#2f4bff"/></svg></div>
+        <h3><span>2</span>Receba seu plano</h3><p>Indicamos o kit e a rotina para a sua fase: ataque à crise ou manutenção.</p>
+      </div>
+      <div class="step">
+        <div class="ui"><svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet"><path d="M90 92l90-36 90 36v86l-90 30-90-30z" fill="#e7d1c4"/><path d="M180 128l90-36v86l-90 30z" fill="#d4b7a7"/><path d="M90 92l90 36v80l-90-30z" fill="#efdcd1"/><path d="M90 92l90-36 90 36-90 36z" fill="#f6e8e0"/><path d="M128 77l90 36" stroke="#c9a897" stroke-width="10"/><rect x="104" y="140" width="50" height="14" rx="3" fill="#fff" transform="skewY(22) translate(0,-52)"/></svg></div>
+        <h3><span>3</span>Trate e mantenha</h3><p>O kit chega em embalagem discreta e é reposto todo mês, até você pausar ou cancelar.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="tratamento">
+<section class="band" id="formula">
   <div class="wrap">
     <div class="head">
-      <h2>Um kit, três frentes de ação</h2>
-      <p class="lead">Cada produto tem uma função na rotina. Juntos, tratam a crise e evitam que ela volte.</p>
+      <h2>Três produtos, uma rotina que age na causa</h2>
+      <p class="lead">Cada item tem uma função: controlar o fungo, acalmar a inflamação e manter o couro cabeludo equilibrado entre as crises.</p>
     </div>
-    <div class="prods">
-      <article class="prod">
-        <div class="pic"><svg viewBox="0 0 120 260"><use href="#bottle"/></svg></div>
-        <div class="body"><span class="act">Cetoconazol 2%</span><h3>Shampoo de tratamento</h3><p>Antifúngico que reduz a Malassezia, a principal causa das crises.</p><p class="use">Uso: 2 a 3 vezes por semana, deixando agir de 3 a 5 minutos.</p></div>
-      </article>
-      <article class="prod">
-        <div class="pic"><svg viewBox="0 0 90 220"><use href="#dropper"/></svg></div>
-        <div class="body"><span class="act">Ácido salicílico + niacinamida</span><h3>Loção calmante</h3><p>Sem enxágue. Solta as escamas, alivia a coceira e acalma a vermelhidão.</p><p class="use">Uso: algumas gotas nas áreas afetadas, à noite.</p></div>
-      </article>
-      <article class="prod">
-        <div class="pic"><svg viewBox="0 0 110 260"><use href="#tube"/></svg></div>
-        <div class="body"><span class="act">Piritionato de zinco</span><h3>Shampoo de manutenção</h3><p>Suave para o dia a dia, controla a oleosidade e mantém o couro equilibrado.</p><p class="use">Uso: nos dias sem o shampoo de tratamento.</p></div>
-      </article>
+    <div class="formula">
+      <div class="shelf" aria-hidden="true">
+        <svg viewBox="0 0 520 460" preserveAspectRatio="xMidYMax slice">
+          <circle cx="260" cy="230" r="190" fill="#fff" opacity=".35"/>
+          <ellipse cx="260" cy="420" rx="210" ry="16" fill="#0e1a4f" opacity=".12"/>
+          <g id="shelfItems"></g>
+        </svg>
+      </div>
+      <div>
+        <div class="ptabs" role="tablist" id="ptabs"></div>
+        <div class="label" id="label"></div>
+        <p class="fine">Composição de exemplo, a ajustar pela fórmula registrada do produto. Os resultados variam de pessoa para pessoa.</p>
+      </div>
     </div>
-    <div class="timeline">
-      <div><b>Semanas 1 e 2</b><p>A coceira costuma diminuir primeiro.</p></div>
-      <div><b>Semanas 3 e 4</b><p>Menos descamação e vermelhidão visíveis.</p></div>
-      <div><b>Depois do 2º mês</b><p>Rotina de manutenção para espaçar as crises.</p></div>
+    <div class="tl">
+      <div><b>Semanas 1 e 2</b><h3>Alívio da coceira</h3><p>Costuma ser o primeiro sinal de que o tratamento está agindo.</p></div>
+      <div><b>Semanas 3 e 4</b><h3>Menos descamação</h3><p>Flocos e vermelhidão ficam bem menos visíveis com o uso correto.</p></div>
+      <div><b>A partir do 2º mês</b><h3>Manutenção</h3><p>A rotina fica mais leve e ajuda a espaçar novas crises.</p></div>
     </div>
-    <p class="fine">Composição de exemplo, a ajustar pela fórmula registrada do produto. Os resultados variam de pessoa para pessoa.</p>
   </div>
 </section>
 
-<section class="band alt" id="planos">
+<section class="band paper">
+  <div class="wrap">
+    <div class="head">
+      <h2>Por que não resolver só com shampoo anticaspa?</h2>
+      <p class="lead">Shampoos comuns ajudam na caspa leve. Quando a dermatite volta sempre, falta rotina e ativo na dose certa.</p>
+    </div>
+    <div class="cmp">
+      <table>
+        <thead><tr><th></th><th class="us">Couro</th><th>Shampoo anticaspa comum</th><th>Tratar por conta própria</th></tr></thead>
+        <tbody id="cmp"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="planos">
   <div class="wrap">
     <div class="head">
       <h2>Escolha seu plano</h2>
-      <p class="lead">Todos incluem o kit completo, frete grátis e suporte por WhatsApp. Quanto maior o plano, menor o valor por mês.</p>
+      <p class="lead">Todos incluem o kit completo, frete grátis e suporte por WhatsApp. Quanto mais longo o plano, menor o valor por mês.</p>
     </div>
     <div class="plans" id="plans"></div>
     <p class="fine">Preços e condições de exemplo.</p>
   </div>
 </section>
 
-<section class="band">
+<section class="band" style="padding-top:0">
   <div class="wrap guar">
-    <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="66" fill="var(--co)"/><circle cx="70" cy="70" r="54" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 6"/><text x="70" y="70" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="40" fill="#fff">30</text><text x="70" y="94" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="14" fill="#fff">dias</text></svg>
+    <svg class="seal" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="68" fill="var(--deep)"/><circle cx="70" cy="70" r="56" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><text x="70" y="74" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="44" letter-spacing="-2" fill="#fff">30</text><text x="70" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="13" fill="#c3cbf2">dias de garantia</text></svg>
     <div class="txt">
-      <h2>Garantia de satisfação</h2>
-      <p class="lead">Use o primeiro kit por 30 dias. Se não perceber diferença, devolvemos seu dinheiro. Sem perguntas difíceis.</p>
+      <h2>Teste por 30 dias sem risco</h2>
+      <p class="lead">Use o primeiro kit seguindo a rotina indicada. Se não perceber melhora, devolvemos 100% do valor.</p>
     </div>
+    <button class="btn" data-quiz>Começar avaliação</button>
   </div>
 </section>
 
-<section class="band" id="duvidas">
+<section class="band paper" id="duvidas">
   <div class="wrap faq">
-    <div class="head"><h2>Perguntas frequentes</h2><p class="lead">Não achou sua dúvida? Fale com a gente pelo WhatsApp.</p></div>
+    <div class="head"><h2>Perguntas frequentes</h2><p class="lead">Não achou sua dúvida? Fale com a gente pelo WhatsApp (11) 5555-0123.</p></div>
     <div id="faq"></div>
   </div>
 </section>
 
 <section class="band final">
   <div class="wrap">
-    <div><h2>Pronto para parar de coçar?</h2><p>Comece pela avaliação. É grátis e leva 2 minutos.</p></div>
-    <button class="btn light" data-quiz>Começar avaliação</button>
+    <div><h2>Pronto para parar de coçar?</h2><p>A avaliação é grátis, leva 2 minutos e mostra o tratamento indicado para você.</p></div>
+    <button class="btn white" data-quiz>Começar avaliação grátis</button>
   </div>
 </section>
 
-<footer class="band">
+<footer>
   <div class="wrap">
     <div class="cols">
-      <div><a class="logo" href="#topo"><i></i>couro</a><p style="margin-top:12px;max-width:26em">Tratamento por assinatura para dermatite seborreica e caspa.</p></div>
-      <div><h4>Produto</h4><ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="#tratamento">Tratamento</a></li><li><a href="#planos">Planos</a></li></ul></div>
-      <div><h4>Ajuda</h4><ul><li><a href="#duvidas">Dúvidas</a></li><li>Trocas e devoluções</li><li>Política de privacidade</li></ul></div>
-      <div><h4>Contato</h4><ul><li>WhatsApp (11) 5555-0123</li><li>contato@couro.com.br</li><li>Seg a sex, 9h às 18h</li></ul></div>
+      <div><a class="logo" href="#topo"><svg viewBox="0 0 24 24"><path d="M12 2C7 7 4 10.5 4 14.5a8 8 0 0 0 16 0C20 10.5 17 7 12 2z" fill="var(--co)"/></svg>couro</a><p style="margin-top:14px;max-width:28em">Tratamento por assinatura para dermatite seborreica e caspa, com entrega em todo o Brasil.</p></div>
+      <div><h4>Produto</h4><ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="#formula">Fórmula</a></li><li><a href="#planos">Planos</a></li></ul></div>
+      <div><h4>Ajuda</h4><ul><li><a href="#duvidas">Perguntas frequentes</a></li><li>Trocas e devoluções</li><li>Política de privacidade</li><li>Termos de uso</li></ul></div>
+      <div><h4>Contato</h4><ul><li>WhatsApp (11) 5555-0123</li><li>contato@couro.com.br</li><li>Segunda a sexta, 9h às 18h</li></ul></div>
     </div>
     <div class="legal">
       <p>As informações deste site são educativas e não substituem a consulta com um dermatologista. Em caso de feridas, sangramento, dor ou piora dos sintomas, procure atendimento médico.</p>
-      <p>Couro Cosméticos Ltda. · contatos e dados da empresa de exemplo.</p>
+      <p>Couro Cosméticos Ltda. Contatos e dados da empresa de exemplo.</p>
     </div>
   </div>
 </footer>
 
-<dialog id="quiz" aria-label="Avaliação">
-  <div class="qz" id="qz"></div>
-</dialog>
+<dialog id="quiz" aria-label="Avaliação"><div class="qz" id="qz"></div></dialog>
 
 <script>
 {
+  const $=id=>document.getElementById(id);
+  const chk=c=>`<svg width="18" height="18" style="color:${c}"><use href="#chk"/></svg>`;
+
+  /* casos */
+  const casos=[
+    {t:'Caspa leve',lv:1,sig:'Flocos brancos e finos, coceira ocasional, sem vermelhidão.',rot:'Shampoo de manutenção no dia a dia e shampoo de tratamento 1 vez por semana.',fl:10,red:0},
+    {t:'Dermatite moderada',lv:2,sig:'Descamação frequente, coceira diária e oleosidade, com crises que vão e voltam.',rot:'Fase de ataque de 4 semanas: shampoo de tratamento 2 a 3 vezes por semana e loção à noite.',fl:22,red:.35},
+    {t:'Crise com vermelhidão',lv:3,sig:'Placas avermelhadas, escamas amareladas, coceira intensa, às vezes também na barba e sobrancelhas.',rot:'Kit completo com loção diária. Se houver feridas ou dor, consulte também um dermatologista.',fl:34,red:.75}
+  ];
+  let ci=1;
+  const flakes=n=>{let s=7,o='';for(let i=0;i<n;i++){s=s*16807%2147483647;const x=40+s%320;s=s*16807%2147483647;const y=150+s%140;s=s*16807%2147483647;const r=s%40;o+=`<rect x="${x}" y="${y}" width="${7+r%7}" height="${4+r%4}" rx="2" fill="#fff" stroke="#e9cdbf" transform="rotate(${r-20} ${x} ${y})"/>`}return o};
+  const renderCase=()=>{
+    $('tabs').innerHTML=casos.map((c,i)=>`<button class="tab" role="tab" aria-selected="${i===ci}" data-case="${i}">${c.t}</button>`).join('');
+    const c=casos[ci];
+    $('case').innerHTML=`<div class="vis"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#f0cdbd"/><ellipse cx="200" cy="230" rx="180" ry="90" fill="#e5533d" opacity="${c.red*.4}"/><g stroke="#3a2a26" stroke-width="3" stroke-linecap="round" opacity=".75">${Array.from({length:26},(_,i)=>{const x=10+i*15;return `<path d="M${x} 300 Q${x+6} 200 ${x+22} 120"/>`}).join('')}</g>${flakes(c.fl)}</svg></div><div class="info"><h3>${c.t}</h3><div><small style="color:var(--soft);font-size:13px">Intensidade</small><div class="meter">${[1,2,3].map(n=>`<i class="${n<=c.lv?'on':''}"></i>`).join('')}</div></div><dl><dt>Sinais comuns</dt><dd>${c.sig}</dd><dt>Rotina indicada</dt><dd>${c.rot}</dd></dl><div><button class="btn" data-quiz style="min-height:46px;font-size:15px">Confirmar na avaliação</button></div></div>`;
+  };
+  renderCase();
+
+  /* fórmula */
+  const prods=[
+    {id:'bottle',t:'Shampoo de tratamento',s:'Ataque à crise · 200 ml',a:[['Cetoconazol','2%','Antifúngico: reduz a Malassezia'],['Piroctona olamina','0,5%','Reforça a ação antifúngica'],['Pantenol','1%','Hidrata e evita ressecamento']],u:[['Quando','2 a 3 vezes por semana'],['Como','Massageie e deixe agir de 3 a 5 minutos']]},
+    {id:'dropper',t:'Loção calmante',s:'Sem enxágue · 50 ml',a:[['Ácido salicílico','2%','Solta e remove as escamas'],['Niacinamida','4%','Acalma a vermelhidão'],['Bisabolol','0,5%','Alivia a coceira']],u:[['Quando','Todas as noites'],['Como','Algumas gotas nas áreas afetadas, sem enxaguar']]},
+    {id:'tube',t:'Shampoo de manutenção',s:'Uso diário · 250 ml',a:[['Piritionato de zinco','1%','Controla o fungo no dia a dia'],['Ácido glicólico','0,5%','Controla a oleosidade'],['Extrato de aveia','1%','Limpeza suave, sem agredir']],u:[['Quando','Nos dias sem o shampoo de tratamento'],['Como','Lave normalmente, enxágue bem']]}
+  ];
+  let pi=0;
+  const pos={bottle:[185,70,150,350],dropper:[350,166,106,258],tube:[60,148,118,280]};
+  const renderProd=()=>{
+    $('ptabs').innerHTML=prods.map((p,i)=>`<button class="ptab" role="tab" aria-selected="${i===pi}" data-prod="${i}">${p.t}</button>`).join('');
+    const p=prods[pi];
+    $('label').innerHTML=`<h3>${p.t}</h3><p class="sub">${p.s}</p><table><thead><tr><th>Ativo e função</th><th style="text-align:right">Concentração</th></tr></thead><tbody>${p.a.map(([n,c,f])=>`<tr><td>${n}<small>${f}</small></td><td>${c}</td></tr>`).join('')}</tbody></table><div class="use">${p.u.map(([k,v])=>`<b>${k}</b><span>${v}</span>`).join('')}</div>`;
+    $('shelfItems').innerHTML=['tube','bottle','dropper'].map(id=>{const[x,y,w,h]=pos[id];const on=id===p.id;return `<use href="#${id}" x="${x}" y="${on?y-16:y}" width="${w}" height="${h}" opacity="${on?1:.45}" style="transition:all .35s"/>`}).join('');
+  };
+  renderProd();
+
+  /* comparativo */
+  const cmp=[['Ativos em concentração dermatológica',1,0,0],['Rotina diferente para crise e manutenção',1,0,0],['Loção sem enxágue para inflamação',1,0,0],['Reposição automática todo mês',1,0,0],['Suporte para tirar dúvidas no uso',1,0,0],['Fácil de encontrar',1,1,1]];
+  const ic=v=>`<span class="${v?'y':'n'}" aria-label="${v?'Sim':'Não'}"></span>`;
+  $('cmp').innerHTML=cmp.map(([t,a,b,c])=>`<tr><td>${t}</td><td class="us">${ic(a)}</td><td>${ic(b)}</td><td>${ic(c)}</td></tr>`).join('');
+
+  /* planos */
   const plans=[
-    {n:'Mensal',m:129,t:'Cobrado R$ 129 por mês',f:['Kit completo todo mês','Frete grátis','Cancele quando quiser']},
+    {n:'Mensal',m:129,t:'R$ 129 cobrados por mês',f:['Kit completo todo mês','Frete grátis','Cancele quando quiser']},
     {n:'Trimestral',m:99,t:'R$ 297 a cada 3 meses',f:['Kit completo todo mês','Frete grátis','Economia de 23%','Suporte prioritário'],best:1},
     {n:'Semestral',m:89,t:'R$ 534 a cada 6 meses',f:['Kit completo todo mês','Frete grátis','Economia de 31%','Suporte prioritário']}
   ];
-  document.getElementById('plans').innerHTML=plans.map(p=>`<div class="plan${p.best?' best':''}">${p.best?'<span class="badge">Mais escolhido</span>':''}<h3>${p.n}</h3><div class="price">R$ ${p.m}<small> /mês</small></div><p class="total">${p.t}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn${p.best?'':' ghost'}" data-plan="${p.n}">Assinar ${p.n.toLowerCase()}</button></div>`).join('');
+  $('plans').innerHTML=plans.map(p=>`<div class="plan${p.best?' best':''}"><div class="top"><h3>${p.n}</h3>${p.best?'<span class="badge">Mais escolhido</span>':''}</div><div class="price">R$ ${p.m}<small> /mês</small></div><p class="total">${p.t}</p><ul>${p.f.map(x=>`<li>${chk(p.best?'#4fd39b':'var(--co)')}${x}</li>`).join('')}</ul><button class="btn${p.best?' white':''}" data-quiz>Assinar plano ${p.n.toLowerCase()}</button></div>`).join('');
 
+  /* faq */
   const faq=[
     ['Dermatite seborreica tem cura?','É uma condição crônica: não existe cura definitiva, mas ela pode ser bem controlada. O tratamento combate a crise e a manutenção ajuda a espaçar e suavizar novos episódios.'],
     ['Em quanto tempo vejo resultado?','A coceira costuma melhorar nas primeiras duas semanas. A redução da descamação e da vermelhidão aparece, em geral, entre a terceira e a quarta semana de uso correto.'],
-    ['Preciso de receita?','Os produtos do kit são de venda livre. Se a avaliação indicar sinais que pedem acompanhamento, como feridas ou queda intensa, recomendamos procurar um dermatologista.'],
-    ['Posso usar se tiver cabelo tingido ou com química?','Sim. As fórmulas foram pensadas para uso frequente. Se notar ressecamento, use um condicionador apenas no comprimento dos fios.'],
+    ['Preciso de receita?','A avaliação indica a rotina mais adequada. Se ela apontar sinais que pedem acompanhamento, como feridas ou queda intensa, recomendamos procurar um dermatologista.'],
+    ['Posso usar com cabelo tingido ou com química?','Sim. As fórmulas foram pensadas para uso frequente. Se notar ressecamento, use condicionador apenas no comprimento dos fios.'],
     ['Serve para barba e sobrancelha?','A loção calmante pode ser usada em outras áreas afetadas, como barba e sobrancelhas, evitando contato com os olhos.'],
-    ['Como funciona o cancelamento?','Sem fidelidade no plano mensal. Você pausa ou cancela pela área do cliente ou pelo WhatsApp, a qualquer momento antes da próxima cobrança.'],
+    ['Como funciona o cancelamento?','Sem fidelidade no plano mensal. Você pausa ou cancela pelo WhatsApp ou pela área do cliente, a qualquer momento antes da próxima cobrança.'],
     ['A entrega é discreta?','Sim. A embalagem externa não identifica o conteúdo e o prazo médio é de 3 a 7 dias úteis, conforme a região.']
   ];
-  document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
+  /* avaliação */
   const Q=[
     {k:'onde',q:'Onde os sintomas aparecem?',o:['Só no couro cabeludo','Couro cabeludo e rosto (sobrancelha, barba, nariz)','Principalmente no rosto ou na barba']},
     {k:'sint',q:'O que mais incomoda hoje?',o:['Coceira','Descamação (caspa)','Vermelhidão ou placas','Oleosidade excessiva']},
@@ -384,25 +490,27 @@ dialog::backdrop{background:rgb(10 14 40/.55)}
     {k:'trat',q:'O que você já tentou?',o:['Nada ainda','Shampoo anticaspa de farmácia','Tratamento receitado por médico']},
     {k:'alerta',q:'Você tem algum destes sinais?',o:['Nenhum deles','Feridas, sangramento ou dor','Queda de cabelo intensa ou em falhas']}
   ];
-  const dlg=document.getElementById('quiz'),box=document.getElementById('qz');
+  const dlg=$('quiz'),box=$('qz');
   let step=0,ans={};
+  const top=t=>`<div class="qtop"><span>${t}</span><button class="x" data-close aria-label="Fechar">×</button></div>`;
   const render=()=>{
     if(step<Q.length){
       const q=Q[step];
-      box.innerHTML=`<div class="qtop"><span class="note">Pergunta ${step+1} de ${Q.length}</span><button class="x" data-close aria-label="Fechar">×</button></div><div class="bar"><i style="width:${(step/Q.length)*100}%"></i></div><h3 style="font-size:26px">${q.q}</h3><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-a="${i}">${o}</button>`).join('')}</div><div class="qnav">${step?'<button class="btn ghost" data-back>Voltar</button>':'<span></span>'}</div>`;
+      box.innerHTML=`${top(`Pergunta ${step+1} de ${Q.length}`)}<div class="bar"><i style="width:${step/Q.length*100}%"></i></div><h3>${q.q}</h3><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-a="${i}">${o}</button>`).join('')}</div>${step?'<div class="qnav"><button class="btn line" data-back style="min-height:44px">Voltar</button></div>':''}`;
     }else{
       const severe=ans.tempo===2||ans.trat>=1||ans.sint===2;
       const plan=severe?'Trimestral':'Mensal';
-      const alert=ans.alerta>0;
-      box.innerHTML=`<div class="qtop"><span class="note">Seu resultado</span><button class="x" data-close aria-label="Fechar">×</button></div><div class="bar"><i style="width:100%"></i></div><h3 style="font-size:26px">${severe?'Indicamos o Kit controle com fase de ataque':'Indicamos o Kit controle'}</h3><div class="res"><b>Rotina sugerida</b><p>Shampoo de tratamento ${severe?'3':'2'} vezes por semana nas primeiras 4 semanas, loção calmante à noite${ans.onde>0?' também no rosto e na barba':''} e shampoo de manutenção nos outros dias.</p><p><b>Plano recomendado:</b> ${plan}${severe?', porque quadros antigos ou recorrentes pedem manutenção contínua.':', para começar e avaliar a resposta.'}</p></div>${alert?'<p class="warn">Pelos sinais que você marcou, recomendamos também uma consulta com dermatologista antes ou durante o uso, para descartar outras causas.</p>':''}<div class="cta-row"><a class="btn" href="#planos" data-close>Ver plano ${plan.toLowerCase()}</a><button class="btn ghost" data-restart>Refazer</button></div>`;
+      box.innerHTML=`${top('Seu resultado')}<div class="bar"><i style="width:100%"></i></div><h3>${severe?'Kit controle com fase de ataque':'Kit controle'}</h3><div class="res"><b>Rotina sugerida</b><p>Shampoo de tratamento ${severe?'3':'2'} vezes por semana nas primeiras 4 semanas, loção calmante à noite${ans.onde>0?', também no rosto e na barba,':''} e shampoo de manutenção nos outros dias.</p><p><b>Plano recomendado: ${plan}.</b> ${severe?'Quadros antigos ou recorrentes respondem melhor com manutenção contínua.':'Ideal para começar e avaliar a resposta.'}</p></div>${ans.alerta>0?'<p class="warn">Pelos sinais que você marcou, recomendamos também uma consulta com dermatologista, para descartar outras causas.</p>':''}<div class="qnav"><a class="btn" href="#planos" data-close>Ver plano ${plan.toLowerCase()}</a><button class="btn line" data-restart>Refazer avaliação</button></div>`;
     }
   };
   const open=()=>{step=0;ans={};render();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
+
   document.addEventListener('click',e=>{
     const t=e.target.closest('button,a');
     if(!t)return;
+    if(t.dataset.case){ci=+t.dataset.case;renderCase();return}
+    if(t.dataset.prod){pi=+t.dataset.prod;renderProd();return}
     if(t.hasAttribute('data-quiz')){open();return}
-    if(t.hasAttribute('data-plan')){open();return}
     if(!dlg.contains(t))return;
     if(t.hasAttribute('data-a')){ans[Q[step].k]=+t.dataset.a;step++;render()}
     else if(t.hasAttribute('data-back')){step--;render()}
