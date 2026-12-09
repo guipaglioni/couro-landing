@@ -736,7 +736,7 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
       hg.updateMatrixWorld(true);
       /* cada ponto: raio de fora para o centro, assentado na pele */
       /* raios por área: origem e direção no espaço do modelo (altura total 2,7) */
-      const RAYS=[[[.1,4,.05],[0,-1,0]],[[.17,.58,4],[0,0,-1]],[[.11,.27,4],[0,0,-1]],[[4,.4,-.15],[-1,0,0]],[[.24,-.02,4],[0,0,-1]]];
+      const RAYS=[[[.1,4,.05],[0,-1,0]],[[.18,.74,4],[0,0,-1]],[[.085,.33,4],[0,0,-1]],[[4,.4,-.15],[-1,0,0]],[[.2,-.1,4],[0,0,-1]]];
       const spots=C.areas.map((a,i)=>{
         const [o,dd]=RAYS[i],dir=new T.Vector3(...dd).negate();
         ray.set(new T.Vector3(...o),new T.Vector3(...dd));
