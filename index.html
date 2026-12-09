@@ -223,6 +223,10 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
 .opt{min-height:56px;text-align:left;padding:14px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px Inter,sans-serif;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .opt:hover{border-color:var(--co);background:var(--paper)}
 .opt::after{content:"";width:8px;height:8px;border-right:2px solid var(--soft);border-top:2px solid var(--soft);transform:rotate(45deg);flex:none}
+.mopt::after{width:22px;height:22px;border:2px solid var(--line);border-radius:6px;transform:none}
+.mopt[aria-pressed=true]{border-color:var(--co);background:var(--tint)}
+.mopt[aria-pressed=true]::after{border-color:var(--co);background:var(--co) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .res{background:var(--paper);border-radius:12px;padding:20px;display:grid;gap:10px;font-size:15px}
 .warn{background:light-dark(#fff1f1,#3a1a24);color:light-dark(#8f1d22,#ffc9cb);border-radius:10px;padding:14px 16px;font-size:15px}
 .qnav{display:flex;gap:12px;flex-wrap:wrap}
@@ -288,7 +292,7 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
     </div>
     <div class="txt">
       <h2>Onde ela aparece em você?</h2>
-      <p class="lead">A dermatite seborreica surge nas áreas com mais glândulas sebáceas. Marque no modelo ou nos botões as regiões afetadas. Isso entra direto na sua avaliação.</p>
+      <p class="lead">A dermatite seborreica surge nas áreas com mais glândulas sebáceas. Marque no modelo ou nos botões as regiões afetadas. Toque de novo para desmarcar. As marcações já entram na sua avaliação.</p>
       <div class="areas" id="areas"></div>
       <div class="ainfo" id="ainfo"></div>
       <div><button class="btn" id="toQuiz">Continuar avaliação</button></div>
@@ -517,13 +521,13 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
     $('ainfo').innerHTML=`<h3>${a.n}</h3><p>${a.d}</p><p><b style="color:var(--ink)">${names.length?'Marcadas: ':'Nenhuma área marcada.'}</b>${names.join(', ')}</p>`;
     C.onAreas&&C.onAreas(sel,focus);
   };
-  C.toggleArea=i=>{if(sel.has(i)&&focus===i)sel.delete(i);else sel.add(i);focus=i;renderAreas()};
+  C.toggleArea=i=>{if(sel.has(i))sel.delete(i);else sel.add(i);focus=i;renderAreas()};
   renderAreas();
   $('areas').addEventListener('click',e=>{const b=e.target.closest('[data-area]');if(b)C.toggleArea(+b.dataset.area)});
 
   /* avaliação */
   const Q=[
-    {k:'onde',q:'Onde os sintomas aparecem?',o:['Só no couro cabeludo','Couro cabeludo e rosto (sobrancelha, barba, nariz)','Principalmente no rosto ou na barba']},
+    {k:'onde',multi:1,q:'Onde os sintomas aparecem?'},
     {k:'sint',q:'O que mais incomoda hoje?',o:['Coceira','Descamação (caspa)','Vermelhidão ou placas','Oleosidade excessiva']},
     {k:'tempo',q:'Há quanto tempo isso acontece?',o:['Menos de 3 meses','De 3 meses a 1 ano','Mais de 1 ano, vai e volta']},
     {k:'trat',q:'O que você já tentou?',o:['Nada ainda','Shampoo anticaspa de farmácia','Tratamento receitado por médico']},
@@ -534,17 +538,21 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
   const top=t=>`<div class="qtop"><span>${t}</span><button class="x" data-close aria-label="Fechar">×</button></div>`;
   const render=()=>{
     if(step<Q.length){
-      const q=Q[step];
-      box.innerHTML=`${top(`Pergunta ${step+1} de ${Q.length}`)}<div class="bar"><i style="width:${step/Q.length*100}%"></i></div><h3>${q.q}</h3><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-a="${i}">${o}</button>`).join('')}</div>${step?'<div class="qnav"><button class="btn line sm" data-back>Voltar</button></div>':''}`;
+      const q=Q[step],head=`${top(`Pergunta ${step+1} de ${Q.length}`)}<div class="bar"><i style="width:${step/Q.length*100}%"></i></div><h3>${q.q}</h3>`;
+      if(q.multi){
+        box.innerHTML=`${head}<p style="color:var(--soft);margin-top:-12px">Marque todas as áreas afetadas. Você pode marcar e desmarcar.</p><div class="opts">${areas.map((a,i)=>`<button class="opt mopt" aria-pressed="${sel.has(i)}" data-m="${i}">${a.n}</button>`).join('')}</div><div class="qnav"><button class="btn" data-next ${sel.size?'':'disabled'}>${sel.size?'Continuar':'Marque ao menos uma área'}</button></div>`;
+      }else{
+        box.innerHTML=`${head}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-a="${i}">${o}</button>`).join('')}</div><div class="qnav"><button class="btn line sm" data-back>Voltar</button></div>`;
+      }
     }else{
       const severe=ans.tempo===2||ans.trat>=1||ans.sint===2,plan=severe?'Trimestral':'Mensal';
-      box.innerHTML=`${top('Seu resultado')}<div class="bar"><i style="width:100%"></i></div><h3>${severe?'Kit controle com fase de ataque':'Kit controle'}</h3><div class="res"><b>Rotina indicada</b><p>Shampoo de tratamento ${severe?'3':'2'} vezes por semana nas primeiras 4 semanas, loção calmante à noite${ans.onde>0?', também no rosto e na barba,':''} e shampoo de manutenção nos outros dias.</p><p><b>Plano recomendado: ${plan}.</b> ${severe?'Quadros antigos ou recorrentes respondem melhor com manutenção contínua.':'Ideal para começar e avaliar a resposta.'}</p></div>${ans.alerta>0?'<p class="warn">Pelos sinais que você marcou, recomendamos uma consulta com dermatologista antes de iniciar, para descartar outras causas.</p>':''}<div class="qnav"><a class="btn" href="#planos" data-close>Ver plano ${plan.toLowerCase()}</a><button class="btn line" data-restart>Refazer avaliação</button></div>`;
+      box.innerHTML=`${top('Seu resultado')}<div class="bar"><i style="width:100%"></i></div><h3>${severe?'Kit controle com fase de ataque':'Kit controle'}</h3><div class="res"><b>Rotina indicada</b><p>Shampoo de tratamento ${severe?'3':'2'} vezes por semana nas primeiras 4 semanas, loção calmante à noite${faceTxt()} e shampoo de manutenção nos outros dias.</p><p><b>Plano recomendado: ${plan}.</b> ${severe?'Quadros antigos ou recorrentes respondem melhor com manutenção contínua.':'Ideal para começar e avaliar a resposta.'}</p></div>${ans.alerta>0?'<p class="warn">Pelos sinais que você marcou, recomendamos uma consulta com dermatologista antes de iniciar, para descartar outras causas.</p>':''}<div class="qnav"><a class="btn" href="#planos" data-close>Ver plano ${plan.toLowerCase()}</a><button class="btn line" data-restart>Refazer avaliação</button></div>`;
     }
   };
+  const faceTxt=()=>{const f=[...sel].sort().filter(i=>!areas[i].s).map(i=>areas[i].n.toLowerCase());return f.length?`, também em ${f.length>1?f.slice(0,-1).join(', ')+' e '+f.slice(-1):f[0]},`:''};
   const open=()=>{step=0;ans={};render();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
   $('toQuiz').addEventListener('click',()=>{
     open();
-    if(sel.size){const sc=[...sel].some(i=>areas[i].s),fa=[...sel].some(i=>!areas[i].s);ans.onde=sc&&fa?1:sc?0:2;step=1;render()}
   });
   document.addEventListener('click',e=>{
     const t=e.target.closest('button,a');
@@ -553,7 +561,9 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
     if(t.dataset.prod){pi=+t.dataset.prod;renderProd();return}
     if(t.hasAttribute('data-quiz')){open();return}
     if(!dlg.contains(t))return;
-    if(t.hasAttribute('data-a')){ans[Q[step].k]=+t.dataset.a;step++;render()}
+    if(t.hasAttribute('data-m')){C.toggleArea(+t.dataset.m);render()}
+    else if(t.hasAttribute('data-next')){if(sel.size){ans.onde=[...sel];step++;render()}}
+    else if(t.hasAttribute('data-a')){ans[Q[step].k]=+t.dataset.a;step++;render()}
     else if(t.hasAttribute('data-back')){step--;render()}
     else if(t.hasAttribute('data-restart')){step=0;ans={};render()}
     if(t.hasAttribute('data-close'))dlg.close();
