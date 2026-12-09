@@ -718,7 +718,7 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
     const box=document.getElementById('stage'),cv=document.getElementById('head3d'),ld=document.getElementById('headLoad');
     if(!T.GLTFLoader){ld.textContent='Modelo 3D indisponível neste navegador. Use os botões ao lado.';return}
     const s=setup(cv,box,24,1),{scene,cam,r}=s;
-    s.onfit=()=>{cam.position.set(0,.25,8.6);cam.lookAt(0,.05,0)};s.onfit();
+    s.onfit=()=>{cam.position.set(0,.55,7.2);cam.lookAt(0,.3,0)};s.onfit();
     scene.add(new T.HemisphereLight(0xf4f1ee,0x3a2e2a,.55));
     const key=new T.DirectionalLight(0xfff3ea,1.9);key.position.set(-3.5,3,5);scene.add(key);
     const fill=new T.DirectionalLight(0xe8ecff,.45);fill.position.set(4,0,3);scene.add(fill);
@@ -735,9 +735,11 @@ dialog::backdrop{background:rgb(8 14 48/.6);backdrop-filter:blur(3px)}
       const holder=new T.Group();obj.position.sub(c);holder.add(obj);holder.scale.setScalar(2.7/size.y);hg.add(holder);
       hg.updateMatrixWorld(true);
       /* cada ponto: raio de fora para o centro, assentado na pele */
+      /* raios por área: origem e direção no espaço do modelo (altura total 2,7) */
+      const RAYS=[[[.1,4,.05],[0,-1,0]],[[.17,.58,4],[0,0,-1]],[[.11,.27,4],[0,0,-1]],[[4,.4,-.15],[-1,0,0]],[[.24,-.02,4],[0,0,-1]]];
       const spots=C.areas.map((a,i)=>{
-        const dir=new T.Vector3(...a.p).normalize();
-        ray.set(dir.clone().multiplyScalar(8),dir.clone().negate());
+        const [o,dd]=RAYS[i],dir=new T.Vector3(...dd).negate();
+        ray.set(new T.Vector3(...o),new T.Vector3(...dd));
         const h=ray.intersectObjects(meshes,false)[0];
         const n=h&&h.face?h.face.normal.clone().transformDirection(h.object.matrixWorld).normalize():dir;
         const pos=h?h.point.clone().add(n.clone().multiplyScalar(.015)):dir.clone().multiplyScalar(1.2);
